@@ -9,3 +9,5 @@ This is a hands-on tutorial on Linux for people without a Linux background. To g
 * [Connecting to Your Linux Instance from Windows Using PuTTY](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html)
 
 You do not need to keep a long-running EC2 instance. The recommendation is to **Stop** the EC2 instance so that you are not charged for the EC2 instance when you are not using it, then **Start** the EC2 instance when you need to use it again. Please change that the public IP address of the EC2 instance changes after a Stop/Start.
+
+The rest of this tutorial assumes that you are SSH'ed into the EC2 instance. 
