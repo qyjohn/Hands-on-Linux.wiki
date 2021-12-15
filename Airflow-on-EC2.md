@@ -17,7 +17,7 @@ The default username is **admin** and the automatically created password is show
 sudo apt install apache2
 ~~~~
 
-Overwrite **etc/apache2/sites-available/000-default.conf** with the following content:
+Overwrite **/etc/apache2/sites-available/000-default.conf** with the following content:
 
 ~~~~
 <VirtualHost *:80>
