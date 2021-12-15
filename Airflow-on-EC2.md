@@ -38,4 +38,4 @@ sudo a2enmod proxy && sudo a2enmod proxy_http
 sudo service apache2 restart
 ~~~~
 
-At this point you should be able to access the Airflow web UI by http://<ip-address>/.
+At this point you should be able to access the Airflow web UI by http://ip-address-of-ec2-instance/.
