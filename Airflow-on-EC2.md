@@ -22,9 +22,6 @@ Overwrite **etc/apache2/sites-available/000-default.conf** with the following co
 ~~~~
 <VirtualHost *:80>
   ProxyPreserveHost On
-  ProxyRequests Off
-  ServerName www.example.com
-  ServerAlias example.com
   ProxyPass / http://localhost:8080/
   ProxyPassReverse / http://localhost:8080/
 </VirtualHost>
@@ -97,9 +94,8 @@ Edit **/etc/httpd/conf.d/default-site.conf**, with the following content:
 ~~~~
 <VirtualHost *:80>
     ProxyPreserveHost On
-
-    ProxyPass / http://127.0.0.1:8080/
-    ProxyPassReverse / http://127.0.0.1:8080/
+    ProxyPass / http://localhost:8080/
+    ProxyPassReverse / http://localhost:8080/
 </VirtualHost>
 ~~~~
 
