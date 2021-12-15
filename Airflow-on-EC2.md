@@ -37,7 +37,7 @@ sudo service apache2 restart
 
 At this point you should be able to access the Airflow web UI by http://ip-address-of-ec2-instance/.
 
-# Amazon Linux 2 AMI (HVM) - Kernel 5.10
+# Amazon Linux 2 - Kernel 5.10
 
 Launch an EC2 instance with **Amazon Linux 2 AMI (HVM) - Kernel 5.10**. SSH into the EC2 instance and install Airflow.
 
