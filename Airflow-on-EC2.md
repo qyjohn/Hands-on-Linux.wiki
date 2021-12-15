@@ -1,3 +1,4 @@
+This is a quick start type tutorial on how to set up Airflow in standalone mode. 
 
 # Ubuntu 20.04
 
