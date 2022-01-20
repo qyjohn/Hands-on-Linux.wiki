@@ -1,4 +1,4 @@
-### Traditional File I/O
+## Traditional File I/O
 
 ~~~~
 import java.io.FileInputStream;
