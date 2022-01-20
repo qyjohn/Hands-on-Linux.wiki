@@ -80,3 +80,10 @@ Object ob0 = new Object();
 out.writeObject(ob);
 Object ob1 = in.readObject();
 ~~~~
+
+
+# Multithread
+
+~~~~
+int cores = Runtime.getRuntime().availableProcessors();
+~~~~
