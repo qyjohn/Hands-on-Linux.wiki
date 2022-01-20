@@ -11,6 +11,8 @@ import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.IOException;
 import java.util.Scanner;
 import java.io.Console;
@@ -72,5 +74,9 @@ int unit = in.readInt();
 String desc = in.readUTF();
 
 // Object in and out
-
+ObjectInputStream  in  = new ObjectInputStream(new FileInputStream(dataFile));
+ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(dataFile));
+Object ob0 = new Object();
+out.writeObject(ob);
+Object ob1 = in.readObject();
 ~~~~
