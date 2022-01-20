@@ -1,4 +1,4 @@
-# Traditional File I/O
+# Traditional I/O
 
 ~~~~
 import java.io.FileInputStream;
@@ -7,8 +7,13 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
 import java.util.Scanner;
+import java.io.Console;
 
 // Read and write a byte
 FileInputStream  in  = new FileInputStream("in.txt");
@@ -50,4 +55,22 @@ while (s.hasNext())
     System.out.println(s.next());
 }
 s.close();
+
+// Reading from console
+Console c = System.console();
+String user = c.readLine("Enter username: ");
+char[] pass = c.readPassword("Enter password: ");
+
+// Data in and out
+DataInputStream  in  = new DataInputStream(new BufferedInputStream(new FileInputStream(dataFile)));
+DataOutputStream out = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(dataFile)));
+out.writeDouble(2.0);
+out.writeInt(2);
+out.writeUTF("123");
+double price = in.readDouble();
+int unit = in.readInt();
+String desc = in.readUTF();
+
+// Object in and out
+
 ~~~~
