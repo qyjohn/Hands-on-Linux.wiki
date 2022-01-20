@@ -82,7 +82,7 @@ Object ob1 = in.readObject();
 ~~~~
 
 
-# Multithread
+# Multi Thread
 
 ~~~~
 int cores = Runtime.getRuntime().availableProcessors();
