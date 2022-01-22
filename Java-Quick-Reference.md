@@ -81,6 +81,21 @@ out.writeObject(ob);
 Object ob1 = in.readObject();
 ~~~~
 
+# NIO
+
+~~~~
+import java.nio.file.Paths;
+import java.nio.file.Path;
+import java.nio.file.Files;
+import java.io.IOException
+
+Path file1 = Paths.get(src);
+Path file2 = Paths.get(dest);
+byte[] bytes = Files.readAllBytes(file1);
+List<String> lines = Files.readAllLines(file1);
+Files.write(file2, bytes);
+Files.write(file2, lines);
+~~~~
 
 # Multi Thread
 
