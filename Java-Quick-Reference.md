@@ -88,6 +88,8 @@ import java.nio.file.Paths;
 import java.nio.file.Path;
 import java.nio.file.Files;
 import java.io.IOException
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 
 Path file1 = Paths.get(src);
 Path file2 = Paths.get(dest);
@@ -95,6 +97,15 @@ byte[] bytes = Files.readAllBytes(file1);
 List<String> lines = Files.readAllLines(file1);
 Files.write(file2, bytes);
 Files.write(file2, lines);
+
+reader = Files.newBufferedReader(file1, charset);
+writer = Files.newBufferedWriter(file2, charset);
+String line = null;
+while ((line = reader.readLine()) != null) {
+    writer.write(line, 0, line.length());
+    writer.newLine();
+}
+
 ~~~~
 
 # Multi Thread
