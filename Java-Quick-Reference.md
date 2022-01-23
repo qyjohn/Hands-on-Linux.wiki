@@ -105,7 +105,35 @@ while ((line = reader.readLine()) != null) {
     writer.write(line, 0, line.length());
     writer.newLine();
 }
+~~~~
 
+Temp file:
+
+~~~~
+Path tempFile = Files.createTempFile("/tmp", ".myapp");
+~~~~
+
+List directory:
+
+~~~~
+    public void getDir(Path dir, LinkedList<Path> list)
+    {
+        try(DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+            for (Path file: stream) {
+                if (Files.isDirectory(file))
+                {
+                    getDir(file, list);
+                }
+                else
+                {
+                    list.add(file);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+    }
 ~~~~
 
 # Multi Thread
