@@ -136,6 +136,31 @@ List directory:
     }
 ~~~~
 
+List directory for particular extensions:
+
+~~~~
+   public void getDir(Path dir, String extension, LinkedList<Path> list)
+    {
+        try(DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+            for (Path file: stream) {
+                if (Files.isDirectory(file))
+                {
+                    getDir(file, extension, list);
+                }
+                else
+                {
+                    if (file.toString().endsWith(extension))    
+                        list.add(file);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+    }
+~~~~
+
+
 # Multi Thread
 
 ~~~~
