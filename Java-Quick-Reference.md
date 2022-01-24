@@ -246,9 +246,6 @@ public class BatchProcessing {
             int totalJobs   = Integer.parseInt(args[0]);
             int totalWorkers = Integer.parseInt(args[1]);
 
-            // You might want to use the number of cores as the default worker count.
-            int cores = Runtime.getRuntime().availableProcessors();
-
             // Job queue
             ConcurrentLinkedQueue<String> jobs = new ConcurrentLinkedQueue<String>();
             // Fill the job queue with some jobs to work with
@@ -310,4 +307,14 @@ class WorkHandler implements Runnable {
         System.out.println(id + "\tNo more work to do, exiting...");
     }
 }
+~~~~
+
+# Useful Technique
+
+~~~~
+# Total CPU cores
+int cores = Runtime.getRuntime().availableProcessors();
+
+# High performance random number
+int r = ThreadLocalRandom.current().nextInt(4, 77);
 ~~~~
