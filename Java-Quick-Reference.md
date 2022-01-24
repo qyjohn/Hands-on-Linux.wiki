@@ -233,8 +233,81 @@ class EchoHandler implements Runnable {
 }
 ~~~~
 
-# Multi Thread
+# Batch Processing
 
 ~~~~
-int cores = Runtime.getRuntime().availableProcessors();
+import java.util.concurrent.ConcurrentLinkedQueue;
+
+public class BatchProcessing {
+
+    public static void main(String[] args) {
+        try {
+            // Number of jobs and number of worker threads
+            int totalJobs   = Integer.parseInt(args[0]);
+            int totalWorkers = Integer.parseInt(args[1]);
+
+            // You might want to use the number of cores as the default worker count.
+            int cores = Runtime.getRuntime().availableProcessors();
+
+            // Job queue
+            ConcurrentLinkedQueue<String> jobs = new ConcurrentLinkedQueue<String>();
+            // Fill the job queue with some jobs to work with
+            for (int i=0; i<totalJobs; i++)
+            {
+                String jobId = String.format("ID-%06d", i);
+                jobs.add(jobId);
+            }
+            // Create the number of threads needed
+            Thread[] workers = new Thread[totalWorkers];
+            for (int i=0; i<totalWorkers; i++) {
+                workers[i] = new Thread(new WorkHandler(i, jobs));
+                workers[i].start();
+            }
+            // Wait for all threads to finish execution
+            for (int i=0; i<totalWorkers; i++)
+            {
+                workers[i].join();
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+}
+
+class WorkHandler implements Runnable {
+    private final int id;
+    private final ConcurrentLinkedQueue<String> jobs;
+
+    WorkHandler(int id, ConcurrentLinkedQueue<String> jobs) {
+        this.id = id;
+        this.jobs = jobs;
+    }
+    public void run() {
+        boolean doMoreWork = true;
+        while (doMoreWork)
+        {
+            try {
+                String jobId = jobs.poll();
+                if (jobId != null)
+                {
+                    System.out.println(id + "\t" + jobId);
+                    // Do some work here
+                    try {
+                        Thread.sleep(1000);
+                    } catch (InterruptedException e1) {}
+                }
+                else
+                {
+                    doMoreWork = false;
+                }
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+                e.printStackTrace();
+            }
+        }
+        System.out.println(id + "\tNo more work to do, exiting...");
+    }
+}
 ~~~~
