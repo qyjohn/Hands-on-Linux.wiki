@@ -161,6 +161,78 @@ List directory for particular extensions:
 ~~~~
 
 
+# Network Server
+
+~~~~
+import java.net.Socket;
+import java.io.BufferedReader;
+import java.net.ServerSocket;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ExecutorService;
+import java.io.InputStreamReader;
+import java.io.BufferedReader;
+import java.io.BufferedOutputStream;
+import java.io.PrintWriter;
+
+public class EchoServer {
+    public static void main(String[] args) {
+        try {
+            // Create server socket
+            int port  = Integer.parseInt(args[0]);
+            int limit = Integer.parseInt(args[1]);
+            int count = 0;
+            ServerSocket server = new ServerSocket(port);
+
+            // Create a thread pool for execution
+            ExecutorService pool = Executors.newFixedThreadPool(limit);
+            while (true) {
+                // accept a connection;
+                Socket client = server.accept();
+                count = count + 1;
+                // create a thread to deal with the client;
+                EchoHandler handler = new EchoHandler(client, count);
+                pool.submit(handler);
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+
+class EchoHandler implements Runnable {
+    private Socket client;
+    private int id;
+    EchoHandler(Socket client, int id) {
+        this.client = client;
+        this.id = id;
+    }
+
+    public void run()
+    {
+        try {
+            BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
+            PrintWriter   out = new PrintWriter(new BufferedOutputStream(client.getOutputStream()));
+            String line = null;
+            String msg  = null;
+            do
+            {
+                line = in.readLine();
+                msg  = String.format("%5d> %s", id, line);
+                out.println(msg);
+                out.flush();
+            } while  ((line != null) && !line.equals("exit"));
+            in.close();
+            out.close();
+            client.close();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+~~~~
+
 # Multi Thread
 
 ~~~~
