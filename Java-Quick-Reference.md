@@ -393,4 +393,8 @@ props.load(in);
 in.close();
 System.out.println(props.get("hostname"));
 System.out.println(props.get("hostport"));
+
+# Environment variables
+Map<String, String> env = System.getenv();
+System.out.println(env.get("PATH"));
 ~~~~
