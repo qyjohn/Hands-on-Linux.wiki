@@ -236,6 +236,8 @@ class EchoHandler implements Runnable {
 # Batch Processing
 
 ~~~~
+import java.util.concurrent.Executors;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class BatchProcessing {
