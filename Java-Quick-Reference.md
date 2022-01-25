@@ -254,6 +254,7 @@ public class BatchProcessing {
                 String jobId = String.format("ID-%06d", i);
                 jobs.add(jobId);
             }
+/*
             // Create the number of threads needed
             Thread[] workers = new Thread[totalWorkers];
             for (int i=0; i<totalWorkers; i++) {
@@ -265,6 +266,12 @@ public class BatchProcessing {
             {
                 workers[i].join();
             }
+*/
+            ExecutorService pool = Executors.newFixedThreadPool(totalWorkers);
+            for (int i=0; i<totalWorkers; i++) {
+                pool.submit(new WorkHandler(i, jobs));
+            }
+            pool.shutdown();
         } catch (Exception e) {
             System.out.println(e.getMessage());
             e.printStackTrace();
