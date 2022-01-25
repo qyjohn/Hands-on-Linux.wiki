@@ -318,6 +318,65 @@ class WorkHandler implements Runnable {
 }
 ~~~~
 
+# Fork/Join Computation
+
+~~~~
+import java.util.concurrent.RecursiveAction;
+import java.util.concurrent.ForkJoinPool;
+
+public class ForkInvert extends RecursiveAction {
+    private int window = 8;
+    private int[] mSource;
+    private int[] mDestination;
+    private int mStart, mLength;
+
+    public ForkInvert(int[] src, int start, int length, int[] dst) {
+        mSource = src;
+        mStart = start;
+        mLength = length;
+        mDestination = dst;
+    }
+
+    protected void computeDirectly() {
+        for (int i=0; i<mLength; i++) {
+            mDestination[mStart+i] = 10000 - mSource[mStart+i];
+        }
+    }
+
+    protected void compute() {
+        if (mLength < window) {
+            computeDirectly();
+            return;
+        }
+        
+        int split = mLength / 2;
+        invokeAll(new ForkInvert(mSource, mStart, split, mDestination),
+              new ForkInvert(mSource, mStart + split, mLength - split, mDestination));
+    }
+
+    public static void main(String[] args) throws Exception {
+        int[] in = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
+        int[] out = new int[in.length];
+
+        for (int i=0; i<in.length; i++) 
+        {
+            System.out.print(in[i] + "\t");
+        }
+        System.out.println();
+    
+        ForkInvert fi = new ForkInvert(in, 0, in.length, out);
+        ForkJoinPool pool = new ForkJoinPool();
+        pool.invoke(fi);
+
+        for (int i=0; i<out.length; i++) 
+        {
+            System.out.print(out[i] + "\t");
+        }
+        System.out.println();
+    }
+}
+~~~~
+
 # Useful Technique
 
 ~~~~
