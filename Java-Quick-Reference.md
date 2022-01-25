@@ -385,4 +385,12 @@ int cores = Runtime.getRuntime().availableProcessors();
 
 # High performance random number
 int r = ThreadLocalRandom.current().nextInt(4, 77);
+
+# Load properties
+Properties props = new Properties();
+FileInputStream in = new FileInputStream("conf.properties");
+props.load(in);
+in.close();
+System.out.println(props.get("hostname"));
+System.out.println(props.get("hostport"));
 ~~~~
