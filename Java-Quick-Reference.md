@@ -455,3 +455,16 @@ Pattern.LITERAL 	None
 Pattern.UNICODE_CASE 	(?u)
 Pattern.UNIX_LINES 	(?d)
 ~~~~
+
+# JMX to EC2
+
+~~~~
+RMI_HOST=`wget -q -O - http://169.254.169.254/latest/meta-data/public-ipv4`
+RMI_PORT=7091
+java \
+-Djava.rmi.server.hostname=$RMI_HOST \
+-Dcom.sun.management.jmxremote.port=$RMI_PORT \
+-Dcom.sun.management.jmxremote.authenticate=false \
+-Dcom.sun.management.jmxremote.ssl=false \
+MyApp
+~~~~
