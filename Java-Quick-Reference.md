@@ -397,6 +397,14 @@ System.out.println(props.get("hostport"));
 # Environment variables
 Map<String, String> env = System.getenv();
 System.out.println(env.get("PATH"));
+
+# StringTokenizer
+String input = "A:B:C:1234,abcd ABC CDE     KDB";
+StringTokenizer st = new StringTokenizer(input, ":, ");
+while (st.hasMoreTokens())
+{
+    System.out.println(st.nextToken());
+}
 ~~~~
 
 # RegEx
