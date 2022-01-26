@@ -405,6 +405,13 @@ while (st.hasMoreTokens())
 {
     System.out.println(st.nextToken());
 }
+
+# String split
+String[] tokens = input.split("[:,\\s]+");
+for (int i=0; i<tokens.length; i++)
+{
+    System.out.println(tokens[i] + "\t" + tokens[i].length());
+}
 ~~~~
 
 # RegEx
