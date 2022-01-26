@@ -429,4 +429,14 @@ $ 	The end of a line
 \G 	The end of the previous match
 \Z 	The end of the input but for the final terminator, if any
 \z 	The end of the input
+
+# Embedded Flags
+Pattern.CANON_EQ 	None
+Pattern.CASE_INSENSITIVE 	(?i)
+Pattern.COMMENTS 	(?x)
+Pattern.MULTILINE 	(?m)
+Pattern.DOTALL 	(?s)
+Pattern.LITERAL 	None
+Pattern.UNICODE_CASE 	(?u)
+Pattern.UNIX_LINES 	(?d)
 ~~~~
