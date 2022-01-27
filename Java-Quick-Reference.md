@@ -503,10 +503,10 @@ int total = employees.stream()
 
 ~~~~
 # Run a single class, with space delimited arguments
-mvn compile exec:java -Dexec.mainClass="net.qyjohn.samples.App" -Dexec.args="A B C" 
+mvn exec:java -Dexec.mainClass="net.qyjohn.samples.App" -Dexec.args="A B C" 
 
 # Run a single class, with comma delimited arguments
-mvn compile exec:java -Dexec.mainClass="net.qyjohn.samples.App" -Dexec.args="A B C" 
+mvn exec:java -Dexec.mainClass="net.qyjohn.samples.App" -Dexec.args="A B C" 
 
 # Run all tests
 mvn test
