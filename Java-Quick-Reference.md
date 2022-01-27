@@ -511,8 +511,11 @@ mvn exec:java -Dexec.mainClass="net.qyjohn.samples.App" -Dexec.arguments="A B,C"
 # Run all tests
 mvn test
 
-# Run a single test
-mvn test -Dtest=MyTestClass
+# Run a single test class
+mvn test -Dtest=TestClass
+
+# Run a single test method
+mvn test -Dtest=TestClass#TestMethod
 ~~~~
 
 # Logger
