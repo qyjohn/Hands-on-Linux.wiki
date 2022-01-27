@@ -475,6 +475,7 @@ MyApp
 # Deduplication
 Set<E> set = c.stream()
     .collect(Collectors.toSet()); // no duplicates
+Collection<Type> noDups = new LinkedHashSet<Type>(c);
 
 # Join
 String joined = elements.stream()
