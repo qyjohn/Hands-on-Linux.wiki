@@ -472,6 +472,9 @@ MyApp
 # Collections
 
 ~~~~
+# Shuffle
+Collections.shuffle(c);
+    
 # Deduplication
 Set<E> set = c.stream()
     .collect(Collectors.toSet()); // no duplicates
