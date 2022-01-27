@@ -514,3 +514,14 @@ mvn test
 # Run a single test
 mvn test -Dtest=MyTestClass
 ~~~~
+
+# Logger
+
+~~~~
+import java.util.logging.Logger;
+
+private final static Logger LOGGER = Logger.getLogger(Compute.class.getName());
+
+# severe, warning, info, config, fine, finer, finest
+LOGGER.info("This is the log message.");
+~~~~
