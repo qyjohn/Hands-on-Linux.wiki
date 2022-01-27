@@ -498,3 +498,19 @@ difference.removeAll(s2);
 int total = employees.stream()
     .collect(Collectors.summingInt(Employee::getSalary)));
 ~~~~
+
+# Maven
+
+~~~~
+# Run a single class, with space delimited arguments
+mvn compile exec:java -Dexec.mainClass="net.qyjohn.samples.App" -Dexec.args="A B C" 
+
+# Run a single class, with comma delimited arguments
+mvn compile exec:java -Dexec.mainClass="net.qyjohn.samples.App" -Dexec.args="A B C" 
+
+# Run all tests
+mvn test
+
+# Run a single test
+mvn test -Dtest=MyTestClass
+~~~~
