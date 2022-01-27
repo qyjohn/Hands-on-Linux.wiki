@@ -525,3 +525,22 @@ private final static Logger LOGGER = Logger.getLogger(Compute.class.getName());
 # severe, warning, info, config, fine, finer, finest
 LOGGER.info("This is the log message.");
 ~~~~
+
+logging.properties
+
+~~~~
+# Logging
+handlers = java.util.logging.ConsoleHandler
+.level = FINEST
+java.util.logging.ConsoleHandler.level=FINEST
+
+# My App
+net.qyjohn.samples.level = CONFIG
+net.qyjohn.samples.handler = java.util.logging.ConsoleHandler
+~~~~
+
+Specify logging.properties
+
+~~~~
+java -Djava.util.logging.config.file=./logging.properties net.qyjohn.samples.App [args]
+~~~~
