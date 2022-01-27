@@ -515,7 +515,10 @@ mvn test
 mvn test -Dtest=TestClass
 
 # Run a single test method
-mvn test -Dtest=TestClass#TestMethod
+mvn test -Dtest=TestClass#testMethod
+
+# Run multiple test method
+mvn test -Dtest=TestClass#testMethod1+testMethod2
 ~~~~
 
 # Logger
