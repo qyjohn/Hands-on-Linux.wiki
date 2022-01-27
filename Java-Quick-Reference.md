@@ -468,3 +468,20 @@ java \
 -Dcom.sun.management.jmxremote.ssl=false \
 MyApp
 ~~~~
+
+# Collections
+
+~~~~
+# Deduplication
+Set<E> set = c.stream()
+    .collect(Collectors.toSet()); // no duplicates
+
+# Join
+String joined = elements.stream()
+    .map(Object::toString)
+    .collect(Collectors.joining(", "));
+
+# Sum
+int total = employees.stream()
+    .collect(Collectors.summingInt(Employee::getSalary)));
+~~~~
