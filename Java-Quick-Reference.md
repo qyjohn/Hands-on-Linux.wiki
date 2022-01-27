@@ -482,6 +482,10 @@ String joined = elements.stream()
     .map(Object::toString)
     .collect(Collectors.joining(", "));
 
+# Intersection
+Set<Type> intersection = new HashSet<Type>(s1);
+intersection.retainAll(s2);
+
 # Sum
 int total = employees.stream()
     .collect(Collectors.summingInt(Employee::getSalary)));
