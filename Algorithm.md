@@ -10,9 +10,10 @@ When the common difference (d) in an arithmetic progress is 1, we have **a<sub>1
 
 # Sorting
 
-| Algorithm   |      Average/Worse Case      |  Best Case |
+| Algorithm | Worse Case | Best Case | Average Case |
 |----------|-------------|------|
-| Insertion Sort | n<sup>2</sup> | n |
+| Insertion Sort | n<sup>2</sup> | n<sup>2</sup> | n |
+| Quick Sort | n<sup>2</sup> | n*log(n) | n*log(n) |
 
 # Searching
 
