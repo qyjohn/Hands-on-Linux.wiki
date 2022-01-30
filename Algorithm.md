@@ -1,4 +1,4 @@
-# Basic Math
+# Basic Maths
 
 The sum of an arithmetic progression:
 
