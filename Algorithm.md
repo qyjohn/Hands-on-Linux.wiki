@@ -2,7 +2,7 @@
 
 The sum of an arithmetic progression:
 
-S<sub>n</sub>=n(a<sub>1</sub>+a<sub>n</sub>)/2
+S<sub>n</sub> = n * (a<sub>1</sub> + a<sub>n</sub>) / 2
 
 # Sorting
 
