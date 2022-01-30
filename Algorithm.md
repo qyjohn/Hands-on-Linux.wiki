@@ -12,5 +12,10 @@ When the common difference (d) in an arithmetic progress is 1, we have **a<sub>1
 
 | Algorithm   |      Average/Worse Case      |  Best Case |
 |----------|:-------------:|------:|
-| Insertion Sort |  O(n<sup>2</sup>) | O(n) |
-    
+| Insertion Sort |  n<sup>2</sup> | n |
+
+# Searching
+
+| Algorithm   |      Average/Worse Case      |  Best Case |
+|----------|:-------------:|------:|
+| Binary Search (sorted input) |  log(n) | 1 |
