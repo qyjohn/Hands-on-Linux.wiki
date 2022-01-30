@@ -6,11 +6,11 @@ The sum of an arithmetic progression:
 
 When the common difference (d) in an arithmetic progress is 1, we have **a<sub>1</sub> = 1** and **a<sub>n</sub> = n**, then:
 
-**S<sub>n</sub> = n * (1 + n) / 2**
+**S<sub>n</sub> = n * (1 + n) / 2 = (n + n<sup>2</sub>) / 2**
 
 # Sorting
 
 | Algorithm   |      Average/Worse Case      |  Best Case |
 |----------|:-------------:|------:|
-| Insertion Sort |  O(n^2) | O(n) |
+| Insertion Sort |  O(n<sup>2</sup>) | O(n) |
     
