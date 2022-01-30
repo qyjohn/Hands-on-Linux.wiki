@@ -11,12 +11,12 @@ When the common difference (d) in an arithmetic progress is 1, we have **a<sub>1
 # Sorting
 
 | Algorithm   |      Average/Worse Case      |  Best Case |
-|----------|:-------------:|------:|
+|----------|-------------|------|
 | Insertion Sort | n<sup>2</sup> | n |
 
 # Searching
 
 | Algorithm   |      Average/Worse Case      |  Best Case |
-|----------|:-------------:|------:|
+|----------|-------------|------|
 | Binary Search (sorted array) | log(n) | 1 |
 | Binary Search Tree | n | h -> height of the tree | 
