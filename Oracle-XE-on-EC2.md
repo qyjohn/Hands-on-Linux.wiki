@@ -69,4 +69,7 @@ Connection closed.
 - Connect
 
 ~~~~
+export ORACLE_HOME=/opt/oracle/product/21c/dbhomeXE
+export PATH=$PATH:/opt/oracle/product/21c/dbhomeXE/bin
+sqlplus system@localhost:1521/XEPDB1
 ~~~~
