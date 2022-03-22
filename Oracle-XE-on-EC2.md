@@ -97,3 +97,21 @@ SQL> quit
 Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
 Version 21.3.0.0.0
 ~~~~
+
+- On a different EC2 running Ubuntu 20.04, install **sqlplus**.
+
+~~~~
+sudo apt install alien
+wget https://download.oracle.com/otn_software/linux/instantclient/215000/oracle-instantclient-basic-21.5.0.0.0-1.el8.x86_64.rpm
+wget https://download.oracle.com/otn_software/linux/instantclient/215000/oracle-instantclient-sqlplus-21.5.0.0.0-1.el8.x86_64.rpm
+wget https://download.oracle.com/otn_software/linux/instantclient/215000/oracle-instantclient-devel-21.5.0.0.0-1.el8.x86_64.rpm
+sudo alien -i oracle-instantclient-basic-21.5.0.0.0-1.el8.x86_64.rpm 
+sudo alien -i oracle-instantclient-sqlplus-21.5.0.0.0-1.el8.x86_64.rpm 
+sudo alien -i oracle-instantclient-devel-21.5.0.0.0-1.el8.x86_64.rpm 
+~~~~
+
+- Connect to Oracle XE running on CentOS 8.
+
+~~~~
+sqlplus system@xxx.xxx.xxx.xxx:1521/XEPDB1
+~~~~
