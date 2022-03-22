@@ -75,3 +75,25 @@ sqlplus system@localhost:1521/XEPDB1
 ~~~~
 
 In the **sqlplus** command, you can replace **localhost** with the private IP address or the hostname of the EC2 instance. 
+
+- Create a simple table.
+
+~~~~
+SQL> CREATE TABLE test (id INT, name VARCHAR(50));
+
+Table created.
+
+SQL> INSERT INTO test (id, name) VALUES (1, 'Test');
+
+1 row created.
+
+SQL> SELECT * FROM test;
+
+	ID NAME
+---------- --------------------------------------------------
+	 1 Test
+
+SQL> quit
+Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+~~~~
