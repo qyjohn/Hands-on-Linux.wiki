@@ -21,7 +21,7 @@ sudo yum install -y bc binutils elfutils-libelf elfutils-libelf-devel fontconfig
 gcc gcc-c++ glibc glibc-devel ksh ksh libaio libaio-devel libgcc libnsl libnsl.i686 \
 libnsl2 libnsl2.i686 librdmacm-devel libstdc++ libstdc++-devel libX11 libXau libxcb \
 libXi libXrender libXrender-devel libXtst make net-tools nfs-utils smartmontools \
-sysstat targetcli unixODBC wget
+sysstat targetcli unixODBC wget telnet
 ~~~~
 
 - Download
@@ -42,5 +42,31 @@ sudo yum localinstall oracle-database-xe-21c-1.0-1.ol8.x86_64.rpm
 
 ~~~~
 sudo /etc/init.d/oracle-xe-21c configure
-sudo systemctl start oracle-xe-21c
+~~~~
+
+At the end of this command, you will see the following output:
+
+~~~~
+Connect to Oracle Database using one of the connect strings:
+     Pluggable database: ip-xxx-xxx-xxx-xxx.ec2.internal/XEPDB1
+     Multitenant container database: ip-xxx-xxx-xxx-xxx.ec2.internal
+Use https://localhost:5500/em to access Oracle Enterprise Manager for Oracle Database XE
+~~~~
+
+You can verify that the service is listening on port 1521:
+
+~~~~
+telnet localhost 1521
+Trying ::1...
+Connected to localhost.
+Escape character is '^]'.
+^]quit
+
+telnet> quit
+Connection closed.
+~~~~
+
+- Connect
+
+~~~~
 ~~~~
