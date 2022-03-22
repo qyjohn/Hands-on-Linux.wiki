@@ -1,4 +1,4 @@
-=== CentOS 8 ===
+### CentOS 8
 
 - Launch a CentOS 8 instance in us-east-1 using Marketplace image ami-0d6e9a57f6259ba3a. 
 
