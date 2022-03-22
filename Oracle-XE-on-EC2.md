@@ -41,5 +41,6 @@ sudo yum localinstall oracle-database-xe-21c-1.0-1.ol8.x86_64.rpm
 - Init
 
 ~~~~
-sudo /etc/init.d/oracle-xe-18cconfigure
+sudo /etc/init.d/oracle-xe-21c configure
+sudo systemctl start oracle-xe-21c
 ~~~~
