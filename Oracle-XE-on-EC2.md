@@ -115,3 +115,15 @@ sudo alien -i oracle-instantclient-devel-21.5.0.0.0-1.el8.x86_64.rpm
 ~~~~
 sqlplus system@xxx.xxx.xxx.xxx:1521/XEPDB1
 ~~~~
+
+- Run a simple query.
+
+~~~~
+SQL> SELECT * FROM test;
+
+	ID NAME
+---------- --------------------------------------------------
+	 1 Test
+
+SQL> quit
+~~~~
