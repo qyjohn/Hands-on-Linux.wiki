@@ -110,7 +110,7 @@ sudo alien -i oracle-instantclient-sqlplus-21.5.0.0.0-1.el8.x86_64.rpm
 sudo alien -i oracle-instantclient-devel-21.5.0.0.0-1.el8.x86_64.rpm 
 ~~~~
 
-- Connect to Oracle XE running on CentOS 8.
+- From Ubuntu 20.04, connect to Oracle XE running on CentOS 8.
 
 ~~~~
 sqlplus system@xxx.xxx.xxx.xxx:1521/XEPDB1
