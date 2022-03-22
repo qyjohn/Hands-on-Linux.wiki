@@ -66,10 +66,12 @@ telnet> quit
 Connection closed.
 ~~~~
 
-- Connect
+- Connect to the default database XEPDB1.
 
 ~~~~
 export ORACLE_HOME=/opt/oracle/product/21c/dbhomeXE
 export PATH=$PATH:/opt/oracle/product/21c/dbhomeXE/bin
 sqlplus system@localhost:1521/XEPDB1
 ~~~~
+
+In the **sqlplus** command, you can replace **localhost** with the private IP address or the hostname of the EC2 instance. 
