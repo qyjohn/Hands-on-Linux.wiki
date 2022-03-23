@@ -66,6 +66,13 @@ telnet> quit
 Connection closed.
 ~~~~
 
+- Start / Stop Service
+
+~~~~
+sudo /etc/init.d/oracle-xe-21c start
+sudo /etc/init.d/oracle-xe-21c stop
+~~~~
+
 - Connect to the default database XEPDB1.
 
 ~~~~
