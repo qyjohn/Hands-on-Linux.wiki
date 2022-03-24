@@ -1,4 +1,4 @@
-## RHEL 8 / CentOS 8
+## Oracle XE on RHEL 8 / CentOS 8
 
 These notes work for both RHEL 8 and CentOS 8. It should be noted that CentOS 8 has reached End Of Life (EOL). 
 
@@ -107,7 +107,7 @@ Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Produ
 Version 21.3.0.0.0
 ~~~~
 
-## sqlplus client
+## Oracle Client (sqlplus) on Ubuntu 20.04
 
 - On a different EC2 running Ubuntu 20.04, install **sqlplus**.
 
