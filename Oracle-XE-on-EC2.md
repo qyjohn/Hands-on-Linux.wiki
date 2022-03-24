@@ -1,10 +1,12 @@
-## CentOS 8
+## RHEL 8 / CentOS 8
 
-- Launch a CentOS 8 instance in us-east-1 with 50 GB root EBS volume using Marketplace image ami-0d6e9a57f6259ba3a. 
+These notes work for both RHEL 8 and CentOS 8. It should be noted that CentOS 8 has reached End Of Life (EOL). 
 
-- SSH into the instance with user **centos**.
+- Launch a RHEL 8 or CentOS 8 instance in us-east-1 with 50 GB root EBS volume. (For CentOS 8,Marketplace ami-0d6e9a57f6259ba3a works.)  
 
-- Fix the repos.
+- SSH into the EC2 instance. For RHEL, the username is **ec2-user**. For CentOS, the username is **centos**.
+
+- If you are using CentOS 8, you will need to fix the repos first. You don't need to do this on RHEL.
 
 ~~~~
 cd /etc/yum.repos.d/
