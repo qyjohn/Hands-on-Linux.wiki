@@ -1,6 +1,6 @@
 ## CentOS 8
 
-- Launch a CentOS 8 instance in us-east-1 using Marketplace image ami-0d6e9a57f6259ba3a. 
+- Launch a CentOS 8 instance in us-east-1 with 100 GB root EBS volume using Marketplace image ami-0d6e9a57f6259ba3a. 
 
 - SSH into the instance with user **centos**.
 
