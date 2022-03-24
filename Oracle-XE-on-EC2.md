@@ -105,6 +105,8 @@ Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Produ
 Version 21.3.0.0.0
 ~~~~
 
+## sqlplus client
+
 - On a different EC2 running Ubuntu 20.04, install **sqlplus**.
 
 ~~~~
