@@ -1,4 +1,4 @@
-## Oracle XE on RHEL 8 / CentOS 8
+## Oracle XE 21 C on RHEL 8 / CentOS 8
 
 These notes work for both RHEL 8 and CentOS 8. It should be noted that CentOS 8 has reached End Of Life (EOL). 
 
