@@ -154,3 +154,20 @@ Create a network load balancer, with the following two listeners:
 In Route53, create a CNAME record for xe.abc.com, with the value being the domain name of the network load balancer.
 
 At this point, we have an Oracle XE installation that serves both SSL and non-SSL traffic. The domain name of the Oracle XE installation is xe.abc.com. For SSL traffic, the request goes to port 5521. For non-SSL traffic, the request goes to port 1521. 
+
+If you decided to use a self-signed certificate, you can create a self-signed certificate with OpenSSL:
+
+~~~~
+# Generate self-sign certificate
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout privateKey.key -out certificate.crt
+
+# Verify the key and certificate generated
+openssl rsa -in privateKey.key -check
+openssl x509 -in certificate.crt -text -noout
+
+# Convert the key and cert into .pem encoded file
+openssl rsa -in privateKey.key -text > private.pem
+openssl x509 -inform PEM -in certificate.crt > public.pem
+~~~~
+
+In Amazon Certificate Manager, import the self-signed certificate. Then you can use the self-signed certificate on the NLB.
