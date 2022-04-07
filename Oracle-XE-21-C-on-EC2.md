@@ -186,4 +186,12 @@ jdbc:oracle:thin:@//xe.abc.com:1521/XEPDB1
 
 For SSL connection, we use the following JDBC URL:
 
+~~~~
 jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCPS)(HOST=xe.abc.com)(PORT=5521))(CONNECT_DATA=(SERVICE_NAME=XEPDB1)))
+~~~~
+
+When you use a self-signed certificate on the NLB, the connection will fail unless the operating system (or JVM) trusts your self-signed certificate. If the operating system (or JVM) does not trust your self-signed certificate, you will get the following connection error in SQL Workbench:
+
+~~~~
+IO Error: IO Error PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target, connect lapse 273 ms., Authentication lapse 0 ms. [SQL State=08006, DB Errorcode=17002]
+~~~~
