@@ -155,7 +155,7 @@ In Route53, create a CNAME record for xe.abc.com, with the value being the domai
 
 At this point, we have an Oracle XE installation that serves both SSL and non-SSL traffic. The domain name of the Oracle XE installation is xe.abc.com. For SSL traffic, the request goes to port 5521. For non-SSL traffic, the request goes to port 1521. 
 
-If you decided to use a self-signed certificate, you can create a self-signed certificate with OpenSSL:
+If you decided to use a self-signed certificate, you can create a self-signed certificate for your domain name (xe.abc.com) with OpenSSL:
 
 ~~~~
 # Generate self-sign certificate
