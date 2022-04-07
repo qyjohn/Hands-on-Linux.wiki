@@ -195,3 +195,11 @@ When you use a self-signed certificate on the NLB, the connection will fail unle
 ~~~~
 IO Error: IO Error PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target, connect lapse 273 ms., Authentication lapse 0 ms. [SQL State=08006, DB Errorcode=17002]
 ~~~~
+
+If you require hostname validation for the SSL connection, you will need to find out the SSL_SERVER_CERT_DN. This can be done with the following command:
+
+~~~~
+openssl s_client -connect xe.abc.com:5521 < /dev/null | head -10
+~~~~
+
+
