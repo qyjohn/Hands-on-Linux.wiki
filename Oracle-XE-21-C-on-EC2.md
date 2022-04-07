@@ -138,3 +138,19 @@ SQL> SELECT * FROM test;
 
 SQL> quit
 ~~~~
+
+## Adding SSL Support via NLB
+
+Assuming that you have a domain name (abc.com) hosted by Route 53. In Amazon Certificate Manager, request a public certificate for the domain name you would like to use on the network load balancer. In this test, Let's assume that this domain name is **xe.abc.com**.
+
+In the EC2 Console, create a target group XE-1521, with target type "Instance", protocol "TCP", and port 1521. Add the EC2 instance running Oracle XE to the target group.
+
+Create a network load balancer, with the following two listeners:
+
+* TCP listener listens on port 1521, forwards traffic to target group XE-1521.
+
+* TLS listener listens on port 5521, forwards traffic to target group XE-1521. The listener uses the above-mentioned ACM certificate.
+
+In Route53, create a CNAME record for xe.abc.com, with the value being the domain name of the network load balancer.
+
+At this point, we have an Oracle XE installation that serves both SSL and non-SSL traffic. The domain name of the Oracle XE installation is xe.abc.com. For SSL traffic, the request goes to port 5521. For non-SSL traffic, the request goes to port 1521. 
