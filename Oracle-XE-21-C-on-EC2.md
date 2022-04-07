@@ -171,3 +171,19 @@ openssl x509 -inform PEM -in certificate.crt > public.pem
 ~~~~
 
 In Amazon Certificate Manager, import the self-signed certificate. Then you can use the self-signed certificate on the NLB.
+
+## Validation with SQL Workbench
+
+In SQL Workbench, validate the above-mentioned Oracle XE setup. The JDBC driver was ojdbc8.jar, which was downloaded from the following URL:
+
+https://www.oracle.com/au/database/technologies/appdev/jdbc-downloads.html
+
+For non-SSL connection, we use the following JDBC URL:
+
+~~~~
+jdbc:oracle:thin:@//xe.abc.com:1521/XEPDB1
+~~~~
+
+For SSL connection, we use the following JDBC URL:
+
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCPS)(HOST=xe.abc.com)(PORT=5521))(CONNECT_DATA=(SERVICE_NAME=XEPDB1)))
