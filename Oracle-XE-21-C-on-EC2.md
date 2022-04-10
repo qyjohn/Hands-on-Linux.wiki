@@ -202,7 +202,7 @@ If you require hostname validation for the SSL connection, you will need to find
 openssl s_client -connect xe.abc.com:5521 < /dev/null | head -10
 ~~~~
 
-##Useful SQL Statements
+## Useful SQL Statements
 
 Find out the version of the Oracle installation:
 
