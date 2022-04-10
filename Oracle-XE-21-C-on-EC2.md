@@ -202,4 +202,28 @@ If you require hostname validation for the SSL connection, you will need to find
 openssl s_client -connect xe.abc.com:5521 < /dev/null | head -10
 ~~~~
 
+##Useful SQL Statements
 
+Find out the version of the Oracle installation:
+
+~~~~
+SELECT * FROM V$VERSION;
+~~~~
+
+Find out the SID of the Oracle installation:
+
+~~~~
+SELECT SYS_CONTEXT('USERENV', 'INSTANCE_NAME') FROM DUAL;
+~~~~
+
+Find out the SERVICE_NAME we are connected to:
+
+~~~~
+SELECT SYS_CONTEXT('USERENV', 'SERVICE_NAME') FROM DUAL;
+~~~~
+
+Find out the DB_NAME we are connected to:
+
+~~~~
+SELECT SYS_CONTEXT('USERENV', 'DB_NAME') FROM DUAL;
+~~~~
