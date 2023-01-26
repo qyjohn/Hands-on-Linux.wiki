@@ -90,7 +90,7 @@ We use _index.html_ as the web front end. In the web page, we have an empty DIV 
 </html>
 ~~~~
 
-We use _update.js_ to fetch the content from the _update.php_ and update the web page every 10 seconds:
+We use _update.js_ to fetch the content from _update.php_ and update the web page every 10 seconds:
 
 ~~~~
 update();
