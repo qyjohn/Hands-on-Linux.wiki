@@ -54,15 +54,24 @@ To verify Apache2 and PHP have been successfully installed and configured, creat
 
 ~~~~
 <?php
-phpinfo();
+    phpinfo();
 ?>
 ~~~~
 
-At this point, you should be able to access your web server via **http://Public-IP-Address/index.php**.
+At this point, you should be able to access your web server via http://Public-IP-Address/index.php.
  
+## Web Application
+
+In this demo, we create a simple web application periodically retrieves a value from the web server and show the updated value in the browser.
 
 
 
+~~~~
+<?php
+    $data = random_int(1, 1000000);
+    echo $data;
+?>
+~~~~
 
 
 
