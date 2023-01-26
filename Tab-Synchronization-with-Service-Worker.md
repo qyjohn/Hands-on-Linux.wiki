@@ -60,11 +60,11 @@ To verify Apache2 and PHP have been successfully installed and configured, creat
 
 At this point, you should be able to access your web server via http://Public-IP-Address/index.php.
  
-## Web Application
+## The Problem
 
 In this demo, we create a simple web application periodically retrieves a value from the web server and show the updated value in the browser.
 
-
+We use _update.php_ to generate a random value upon request:
 
 ~~~~
 <?php
@@ -72,6 +72,43 @@ In this demo, we create a simple web application periodically retrieves a value 
     echo $data;
 ?>
 ~~~~
+
+We use _index.html_ as the web front end. In the web page, we have an empty DIV to show the content:
+
+~~~~
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Random Number Demo</title>
+    <script src="update.js"></script> 
+  </head>
+  <body>
+    <div id="content">
+    </div>
+  </body>
+</html>
+~~~~
+
+We use _update.js_ to fetch the content from the _update.php_ and update the web page:
+
+~~~~
+update();
+setInterval(update, 10000);
+
+function update()
+{
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200)
+            document.getElementById("content").innerHTML = xhr.responseText;
+    }
+    xhr.open("GET", "update.php", true);
+    xhr.send(null);
+}
+~~~~
+
+Open two tabs with the same application, obviously they are out of sync - the random numbers in the tabs are not the same. How do we keep both tabs (and even more tabs) in sync?
 
 
 
