@@ -58,7 +58,7 @@ phpinfo();
 ?>
 ~~~~
 
-At this point, you should be able to access your web server via **http://<IP>/index.php**.
+At this point, you should be able to access your web server via **http://Public-IP-Address/index.php**.
  
 
 
