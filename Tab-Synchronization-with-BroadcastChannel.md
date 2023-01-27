@@ -109,6 +109,43 @@ function update()
 
 Open two tabs with the same application, obviously they are out of sync - the random numbers in the tabs are not the same. How do we keep both tabs (and even more tabs) in sync?
 
+## The Solution
 
+The following version of _update.js_ solves the problem with **BroadcastChannel**. When a tab gets an update from the server, it updates itself and broadcasts a message to the BroadcastChannel. Other tabs listening on the BroadcastChannel receives the updated data and update themselves accordingly. It should be noted that the tab broadcasting does not receive the data broadcasted by itself. 
+
+~~~~
+const id = Math.floor(Math.random() * 1000000);
+console.log("Tab ID: " + id);
+
+var value = "12345";
+setInterval(update, 10000);
+
+const channel = new BroadcastChannel('demo_channel');
+channel.onmessage = (messageEvent) => {
+    const data = messageEvent.data;
+    value = data.value;
+    refresh();
+};
+
+function refresh()
+{
+    document.getElementById("content").innerHTML = value;
+}
+
+function update()
+{
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            value = xhr.responseText;
+            refresh();
+            msg = { id: id, value: value };
+            channel.postMessage(msg);
+        }
+    }
+    xhr.open("GET", "update.php", true);
+    xhr.send(null);
+}
+~~~~
 
 
