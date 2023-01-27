@@ -1,8 +1,10 @@
 ## Summary
 
-In this tutorial. we demonstrate how to achieve tab synchronization with service worker.
+Tab synchronization is a common feature request for web applications. In this tutorial. we demonstrate how to achieve client-side tab synchronization with BroadcastChannel.
 
-## Install Apache2 and PHP
+## Demo Environment
+
+In this tutorial, we use a simple PHP application as the demo. Although the demo is built with PHP, it can be anything because JavaScript is doing the real work on the client side.
 
 Launch an EC2 instance for this tutorial. Open port 22 for SSH access and port 80 for HTTP access. SSH into the EC2 instance and install Apache2 and PHP.
 
