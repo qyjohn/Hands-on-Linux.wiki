@@ -84,8 +84,7 @@ We use _index.html_ as the web front end. In the web page, we have an empty DIV 
     <script src="update.js"></script> 
   </head>
   <body>
-    <div id="content">
-    </div>
+    <div id="content">12345</div>
   </body>
 </html>
 ~~~~
@@ -109,6 +108,7 @@ function update()
 ~~~~
 
 Open two tabs with the same application, obviously they are out of sync - the random numbers in the tabs are not the same. How do we keep both tabs (and even more tabs) in sync?
+
 
 
 
