@@ -4,15 +4,14 @@
 ### Find the biggest file
 
 ~~~~
-sudo find / -xdev -type f -printf '%s %p\n' 2>/dev/null | sort -nr | head -20 | numfmt --field=1 --to=iec --suffix=B
+find /path/to/directory -type f -printf '%s %p\n' | sort -nr | head -20
 ~~~~
 
-- find / — searches from the root directory.
-- -xdev — stays on the root filesystem (does not cross into other mounted filesystems).
-- -type f — includes only regular files.
-- sort -nr — sorts by size, largest first.
-- head -20 — displays the 20 largest files.
-- numfmt — converts sizes into readable units (MB, GB, etc.).
+- `find /path/to/directory` — searches from the specified directory.
+- `-type f` — includes only regular files.
+- `-printf '%s %p\n'` - prints out file size and file path.
+- `sort -nr` — sorts by size, largest first.
+- `head -20` — displays the 20 largest files.
 
 
 ## Networking
