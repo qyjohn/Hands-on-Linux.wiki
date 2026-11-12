@@ -1,7 +1,20 @@
 ## OS
 
+### Linux boot sequence
 
-### Find the biggest file
+- **Firmware (BIOS/UEFI):** When the computer powers on, firmware performs a Power-On Self-Test (POST), initializes hardware, and locates a bootable device.
+
+- **Bootloader (GRUB):** The firmware loads a bootloader, which allows users to select an operating system. A boot loader config includes the Linux kernel and initial RAM filesystem (initramfs).
+
+- **Kernel Initialization:** The Linux kernel decompresses, initializes memory management, detects hardware, loads essential drivers, and prepares the system environment.
+
+- **Initramfs:** A temporary filesystem provides tools and drivers needed to locate and mount the actual root filesystem.
+
+- **Init System (systemd):** The kernel starts PID 1, usually systemd, which mounts filesystems, configures networking, and starts system services according to dependencies and targets.
+
+- **User Login:** Finally, systemd launches a text login prompt or graphical display manager, allowing users to authenticate and start their sessions.
+
+### Find the biggest/smallest file
 
 ~~~~
 find /path/to/directory -type f -printf '%s %p\n' | sort -nr | head -20
