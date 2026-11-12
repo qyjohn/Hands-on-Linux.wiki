@@ -4,7 +4,7 @@
 
 - **Firmware (BIOS/UEFI):** When the computer powers on, firmware performs a Power-On Self-Test (POST), initializes hardware, and locates a bootable device.
 
-- **Bootloader (GRUB):** The firmware loads a bootloader, which allows users to select an operating system. A boot loader config includes the Linux kernel and initial RAM filesystem (initramfs).
+- **Bootloader (GRUB):** The firmware loads a bootloader, which allows users to select an operating system. A boot loader config includes the (a) Linux kernel, (b) the initial RAM filesystem (initramfs), and (c) the location of the root filesystem.
 
 - **Kernel Initialization:** The Linux kernel decompresses, initializes memory management, detects hardware, loads essential drivers, and prepares the system environment.
 
@@ -13,6 +13,21 @@
 - **Init System (systemd):** The kernel starts PID 1, usually systemd, which mounts filesystems, configures networking, and starts system services according to dependencies and targets.
 
 - **User Login:** Finally, systemd launches a text login prompt or graphical display manager, allowing users to authenticate and start their sessions.
+
+### Load the root filesystem
+
+- GRUB loads the Linux kernel and an initial RAM filesystem (initramfs) into memory.It also passes kernel parameters identifying the root filesystem, for example:
+
+~~~~
+root=UUID=1234-5678 ro quiet splash
+~~~~
+
+- The kernel unpacks `initramfs` into a temporary root filesystem in RAM and executes its /init program. The initramfs scripts then:
+1. Load necessary storage drivers (NVMe, SATA, etc.).
+2. Discover the root device using its UUID.
+3. Unlock encrypted volumes or activate LVM if necessary.
+4. Check the filesystem when required.
+5. Mount the actual root filesystem, typically at /root inside Ubuntu's initramfs environment.
 
 ### Find the biggest/smallest file
 
