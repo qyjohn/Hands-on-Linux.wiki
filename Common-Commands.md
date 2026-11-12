@@ -29,6 +29,10 @@ root=UUID=1234-5678 ro quiet splash
 4. Check the filesystem when required.
 5. Mount the actual root filesystem, typically at /root inside Ubuntu's initramfs environment.
 
+- Once the root filesystem is mounted, `initramfs` transfers control using a mechanism such as `switch_root` or `run-init`. At this point, the root filesystem is mounted at /, and the real system's `systemd` starts as PID 1.
+
+- If the root filesystem was initially mounted read-only, `systemd` normally remounts it read-write according to system configuration, including `/etc/fstab`.
+
 ### Find the biggest/smallest file
 
 ~~~~
