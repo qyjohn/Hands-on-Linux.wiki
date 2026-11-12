@@ -33,6 +33,20 @@ root=UUID=1234-5678 ro quiet splash
 
 - If the root filesystem was initially mounted read-only, `systemd` normally remounts it read-write according to system configuration, including `/etc/fstab`.
 
+### block, inode
+
+Filesystem stores data in blocks. On EXT4, the default block size is 4 KB meaning the minimum space a small file takes is 4 KB. For each file or directory, the filesystem uses an inode (index node) to store its metadata. Such metadata typically include:
+
+- File type: Regular file, directory, symbolic link, etc.
+- Permissions: Read, write, and execute permissions.
+- Ownership: User ID (UID) and group ID (GID).
+- File size: Size in bytes.
+- Timestamps: Access, modification, and metadata change times.
+- Link count: Number of hard links pointing to the inode.
+- Data locations: References to the blocks containing the file's contents.
+
+EXT4 pre-allocates inodes, by default every 16 KB. That means you have only 1/4 of inodes as compared to blocks. If you have many small files, you might run out of inodes before running out of blocks. 
+
 ### Find the biggest/smallest file
 
 ~~~~
